@@ -7,10 +7,12 @@
     contentName: 'Sfida 7 Giorni Black Friday', // COPY-BF: nome Meta, allineato a api/_lib/s7g.js.
     countdown: (days, clock) => (days ? `${days} g · ${clock}` : clock) // COPY-BF: formato conto alla rovescia.
   };
+  const isNatale = document.body.dataset.s7gOffer === 'natale';
   const data = {
     value: isBf ? 7 : 37,
     currency: 'EUR',
-    content_name: isBf ? copyBf.contentName : 'Sfida 7 Giorni go'
+    // Nomi Meta allineati a api/_lib/s7g.js.
+    content_name: isBf ? copyBf.contentName : isNatale ? 'Challenge di Natale 21 giorni' : 'Sfida 7 Giorni go'
   };
 
   if (isBf) {

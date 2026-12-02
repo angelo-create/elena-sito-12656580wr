@@ -2,7 +2,21 @@
 
 (() => {
   if (window.s7gOfferExpired) return;
-  const isBf = document.body.dataset.s7gOffer === 'bf';
+  const offerKey = document.body.dataset.s7gOffer || 'standard';
+  const isBf = offerKey === 'bf';
+  const isNatale = offerKey === 'natale';
+  // Challenge di Natale: ingressi chiusi sabato 12/12 alle 23:59, come in api/_lib/s7g.js.
+  const nataleEndsAt = Date.parse('2026-12-13T00:00:00+01:00');
+  // COPY-NATALE: microcopy del carrello scritto da Gemini 4 Neon (.context/challenge-natale-2026-12/copy-landing-neon.md).
+  const copyNatale = {
+    title: 'Completa l’iscrizione alla Challenge di Natale',
+    subtitle: '37 € IVA inclusa, pagamento unico. Include la Sfida 7 Giorni e la consulenza individuale con Marco.',
+    emailHint: 'Controllala bene: a questo indirizzo arrivano subito il PDF e l’accesso alla Sfida 7 Giorni.',
+    phoneHint: 'Serve solo per assisterti su WhatsApp se hai bisogno di aiuto dopo l’acquisto.',
+    pay: 'Acquista la Challenge a 37 €',
+    payHint: 'Subito dopo il pagamento ricevi un’email con il PDF da scaricare e l’accesso alla Sfida 7 Giorni.',
+    closed: 'Gli ingressi per questa edizione della Challenge di Natale si sono chiusi sabato 12 dicembre alle 23:59. Non è più possibile completare il pagamento.'
+  };
   const copyBf = {
     title: 'Il Primo Passo: la Sfida dei 7 giorni di Elena Giordani', // COPY-BF
     subtitle: 'Black Friday: 7 € invece di 37 € (prezzo più basso degli ultimi 30 giorni), pagamento unico, IVA inclusa. Offerta valida fino a lunedì 30 novembre alle 23:59.', // COPY-BF
@@ -42,7 +56,8 @@
     next: 'Vai allo Step #2',
     nextHint: 'Rispettiamo la tua privacy e le tue informazioni.',
     edit: 'Modifica',
-    ...(isBf ? copyBf : {})
+    ...(isBf ? copyBf : {}),
+    ...(isNatale ? copyNatale : {})
   };
 
   const form = document.getElementById('checkout-form');
@@ -67,7 +82,7 @@
   let payment;
 
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = copy[node.dataset.copy]; });
-  if (!isBf) document.title = 'Il Primo Passo · Carrello';
+  if (offerKey === 'standard') document.title = 'Il Primo Passo · Carrello';
   fields.forEach(input => {
     input.placeholder = copy[`${input.name}Placeholder`];
     input.addEventListener('input', () => setFieldError(input, false));
@@ -137,9 +152,9 @@
       stripe = window.Stripe(publishableKey, { locale: 'it' });
       elements = stripe.elements({
         mode: 'payment',
-        amount: isBf ? 700 : 3700,
+        amount: isBf ? 700 : 3700, // standard e natale: 37 €
         currency: 'eur',
-        appearance: { variables: { colorPrimary: '#c01868', fontSizeBase: '16px', borderRadius: '10px' } }
+        appearance: { variables: { colorPrimary: isNatale ? '#e21b23' : '#c01868', fontSizeBase: '16px', borderRadius: '10px' } }
       });
       payment = elements.create('payment', {
         fields: { billingDetails: { name: 'never', email: 'never', phone: 'never' } },
@@ -218,7 +233,7 @@
       details,
       payload: {
         ...attribution, ...details, fbp, fbc, event_id: `s7g_${crypto.randomUUID()}`,
-        ...(isBf ? { offer: 'bf' } : {})
+        ...(offerKey !== 'standard' ? { offer: offerKey } : {})
       }
     };
     return attempt;
@@ -234,7 +249,7 @@
   }
 
   function orderUrl() {
-    const url = new URL('/riepilogo-ordine', location.origin);
+    const url = new URL(document.body.dataset.s7gOrder || '/riepilogo-ordine', location.origin);
     url.search = location.search;
     for (const key of ['pagamento', 'payment_intent', 'payment_intent_client_secret', 'redirect_status']) {
       url.searchParams.delete(key);
@@ -268,6 +283,10 @@
           body: JSON.stringify(payload),
           signal: AbortSignal.timeout(30000)
         });
+        if (response.status === 410 && isNatale) {
+          closeCart();
+          return;
+        }
         if (response.status === 410 && isBf) {
           ready = false;
           showError(copyBf.expired + ' ', false);
@@ -363,6 +382,19 @@
     showStep(1);
   });
 
+  // Dopo la chiusura degli ingressi il carrello non carica Stripe e lo dice.
+  function closeCart() {
+    ready = false;
+    pay.disabled = true;
+    status.hidden = true;
+    for (const node of form.querySelectorAll('.s7g-steps, .s7g-field, .s7g-payment, .s7g-pay, .s7g-note')) node.hidden = true;
+    showError(copy.closed, false);
+  }
+
+  if (isNatale && Date.now() >= nataleEndsAt) {
+    closeCart();
+    return;
+  }
   if (new URLSearchParams(location.search).get('pagamento') === 'fallito') showError(copy.redirectFailed, false);
   setup();
 })();

@@ -26,6 +26,21 @@ const OFFERS = {
     orderPath: '/riepilogo-ordine',
     landingPath: '/s7g-black-friday',
     endsAt: Date.parse('2026-12-01T00:00:00+01:00')
+  },
+  // Challenge di Natale dei 21 giorni (PDF) con la Sfida 7 Giorni in regalo. Tag
+  // solo suoi: la consegna (PDF + accesso alla Sfida) la fa il workflow GHL sul tag
+  // di acquisto, e la sequenza email dei 7 giorni non deve partire (Angelo, 2/12).
+  natale: {
+    product: 'challenge-natale-2026',
+    amount: 3700,
+    content_name: 'Challenge di Natale 21 giorni',
+    noteTitle: 'Challenge di Natale dei 21 giorni + Sfida 7 Giorni in regalo',
+    cartTags: ['challenge-natale-carrello'],
+    purchaseTags: ['acquisto-natale-fe'],
+    cartPath: '/carrello-natale-21-vok39w',
+    orderPath: '/natale-21-vok39w-conferma',
+    landingPath: '/natale-21-vok39w',
+    endsAt: Date.parse('2026-12-13T00:00:00+01:00') // ingressi chiusi sabato 12/12 alle 23:59
   }
 };
 const CURRENCY = 'eur';
@@ -104,7 +119,7 @@ async function addPaymentNote(id, intent, offer) {
   const details = intent.latest_charge?.payment_method_details;
   const method = details?.card?.wallet?.type || details?.type || intent.payment_method?.type || 'Stripe';
   const amount = (intent.amount_received / 100).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
-  await ghl(path, 'POST', { body: `Il Primo Passo (${offer.content_name})\nImporto: ${amount}\n${reference}\nMetodo: ${method}` });
+  await ghl(path, 'POST', { body: `${offer.noteTitle || 'Il Primo Passo'} (${offer.content_name})\nImporto: ${amount}\n${reference}\nMetodo: ${method}` });
 }
 
 function hash(value) {

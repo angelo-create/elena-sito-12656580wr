@@ -379,3 +379,49 @@ test('il webhook consegna un ordine Black Friday già creato anche dopo la scade
     assert.deepEqual(event.custom_data, { value: 7, currency: 'EUR', content_name: bfContentName });
   }
 });
+
+test('Challenge di Natale: 3700 centesimi, tag suoi, CAPI e riepilogo distinti, chiusura il 12/12 alle 23:59', async t => {
+  const nataleEndsAt = Date.parse('2026-12-12T23:00:00Z');
+  let now = nataleEndsAt - 1000;
+  t.mock.method(Date, 'now', () => now);
+  await paidIntent({ ...input, offer: 'natale' });
+  assert.equal(createdWith.params.amount, 3700);
+  assert.equal(createdWith.params.metadata.product, 'challenge-natale-2026');
+  assert.equal(createdWith.idempotencyKey, `s7g-checkout-natale-${requestId}`);
+  assert.equal(offerFromIntent(intent), OFFERS.natale);
+
+  const req = { method: 'GET', query: { payment_intent: fabricatedPaymentId } };
+  const recap = await invoke(order, req);
+  assert.deepEqual(recap.body, {
+    status: 'succeeded', amount: 3700, value: 37, content_name: 'Challenge di Natale 21 giorni',
+    cart_path: '/carrello-natale-21-vok39w', event_id: requestId
+  });
+
+  now = nataleEndsAt + 1000;
+  assert.equal((await invoke(webhook, webhookRequest('payment_intent.succeeded'))).code, 200);
+  const [, tags, , , ...pixels] = fetchCalls;
+  assert.deepEqual(tags.data.tags, ['acquisto-natale-fe']);
+  assert.match(notes[0].body, /^Challenge di Natale dei 21 giorni \+ Sfida 7 Giorni in regalo/);
+  for (const { data } of pixels) {
+    const [event] = data.data;
+    assert.equal(event.event_name, 'Purchase');
+    assert.equal(event.event_source_url, 'https://go.elenagiordani.com/natale-21-vok39w-conferma');
+    assert.deepEqual(event.custom_data, { value: 37, currency: 'EUR', content_name: 'Challenge di Natale 21 giorni' });
+  }
+
+  intent = undefined;
+  createdWith = undefined;
+  fetchCalls.length = 0;
+  const closed = await invoke(checkout, checkoutRequest({ ...input, offer: 'natale' }));
+  assert.equal(closed.code, 410);
+  assert.equal(fetchCalls.length, 0);
+});
+
+test('la Challenge di Natale mette al carrello solo il suo tag', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2026-12-05T08:00:00Z'));
+  const res = await invoke(checkout, checkoutRequest({ ...input, offer: 'natale' }));
+  assert.equal(res.code, 200);
+  const [, tags, ...pixels] = fetchCalls;
+  assert.deepEqual(tags.data.tags, ['challenge-natale-carrello']);
+  assert.equal(pixels[0].data.data[0].event_source_url, 'https://go.elenagiordani.com/carrello-natale-21-vok39w');
+});

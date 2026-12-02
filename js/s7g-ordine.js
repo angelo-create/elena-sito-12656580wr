@@ -18,7 +18,7 @@
   const order = document.getElementById('preview-container');
   let checks = 0;
 
-  function returnToCheckout(cartPath = '/carrello-sfida-7giorni') {
+  function returnToCheckout(cartPath = document.body.dataset.s7gCart || '/carrello-sfida-7giorni') {
     params.set('pagamento', 'fallito');
     for (const key of ['payment_intent', 'payment_intent_client_secret', 'redirect_status']) params.delete(key);
     location.replace(`${cartPath}?${params}`);

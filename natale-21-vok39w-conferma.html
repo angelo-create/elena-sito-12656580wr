@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e21b23">
+<title>Challenge di Natale · Conferma</title>
+<script>
+  // Toglie il client secret aggiunto da Stripe prima di caricare risorse esterne.
+  // Resta solo in memoria per /api/s7g-ordine (dati cifrati per il pixel).
+  const stripeReturn = new URL(location.href);
+  window.s7gReturnSecret = stripeReturn.searchParams.get('payment_intent_client_secret') || '';
+  if (stripeReturn.searchParams.get('payment_intent')) {
+    document.documentElement.classList.add('s7g-pending');
+  }
+  if (stripeReturn.searchParams.has('payment_intent_client_secret') || stripeReturn.searchParams.has('redirect_status')) {
+    stripeReturn.searchParams.delete('payment_intent_client_secret');
+    stripeReturn.searchParams.delete('redirect_status');
+    history.replaceState(null, '', stripeReturn);
+  }
+</script>
+<link rel="icon" href="/assets/images/favicon-32x32.png?v=elena-symbol-v1">
+<link rel="stylesheet" href="/css/sfida-fonts.css">
+<link rel="stylesheet" href="/css/s7g.css?v=20261202n">
+<link rel="stylesheet" href="/css/challenge-natale.css?v=20261202n">
+<script src="/js/s7g.js?v=20261202n" defer></script>
+<script src="/js/s7g-ordine.js?v=20261202n" defer></script>
+</head>
+<body class="cn" data-s7g-page="order" data-s7g-offer="natale" data-s7g-cart="/carrello-natale-21-vok39w">
+<main class="cn-conferma">
+  <section id="order-status" class="s7g-order cn-conferma__carta" aria-label="Stato del pagamento" hidden>
+    <p id="order-message" role="status">Sto verificando il pagamento…</p>
+    <button type="button" id="order-retry" hidden>Verifica di nuovo</button>
+  </section>
+  <section id="preview-container" class="cn-conferma__carta">
+    <img src="/assets/challenge-natale/copertina.webp" alt="Copertina della Challenge di Natale dei 21 giorni" width="144" height="204">
+    <h1>Sei dentro la Challenge di Natale</h1>
+    <div class="cn-prose"><p>Grazie per aver scelto te stessa questo dicembre.</p>
+      <p>Tra pochi minuti ricevi un'email con il PDF della Challenge di Natale da scaricare sul telefono e con l'accesso alla Sfida 7 Giorni «Il Primo Passo». Se non la vedi nella posta in arrivo, controlla anche in Spam e in Promozioni.</p>
+      <p>Il 5 dicembre partiamo insieme. Se stai entrando dopo il 5, apri il calendario sul giorno di oggi e inizia subito da lì.</p></div>
+    <p class="cn-firma">Elena</p>
+    <p class="cn-conferma__contatto">Se dopo dieci minuti non trovi l'email, scrivimi a <a href="mailto:info@elenagiordani.com">info@elenagiordani.com</a> e ti aiuto subito.</p>
+  </section>
+</main>
+</body>
+</html>

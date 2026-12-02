@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'request' });
   }
   const { offer: offerKey = 'standard' } = body;
-  if (offerKey !== 'standard' && offerKey !== 'bf') return res.status(400).json({ error: 'request' });
+  if (typeof offerKey !== 'string' || !Object.hasOwn(OFFERS, offerKey)) return res.status(400).json({ error: 'request' });
   const offer = OFFERS[offerKey];
   if (offer.endsAt !== undefined && Date.now() >= offer.endsAt) {
     return res.status(410).json({ error: 'expired' });
@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
 
     // Il contatto GHL può essere assente durante il primo tentativo e disponibile
     // al retry. Lo agganciamo a parte per tenere stabile la richiesta idempotente.
-    const keyPrefix = offerKey === 'bf' ? 's7g-checkout-bf' : 's7g-checkout';
+    const keyPrefix = offerKey === 'standard' ? 's7g-checkout' : `s7g-checkout-${offerKey}`;
     const intent = await stripe.paymentIntents.create({
       amount: offer.amount,
       currency: CURRENCY,
