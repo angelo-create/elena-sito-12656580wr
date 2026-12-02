@@ -128,3 +128,153 @@
 .s7g-recap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #21131d; }
 .s7g-pending #preview-container { display: none; }
 .s7g-recap .s7g-original-video { height: auto; }
+
+/* Carrello in due passi */
+.s7g-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.s7g-steps li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding-bottom: .5rem;
+  border-bottom: 3px solid var(--border);
+}
+.s7g-steps span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--ink);
+  font-size: .8rem;
+}
+.s7g-steps [aria-current="step"] { color: var(--ink); border-color: var(--pink); }
+.s7g-steps [aria-current="step"] span { background: var(--pink); color: white; }
+.s7g-step-recap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin: 0 0 .25rem;
+  padding: .6rem .8rem;
+  border-radius: .625rem;
+  background: #fff7fa;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.s7g-step-recap:focus { outline: none; }
+.s7g-link-button {
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  color: var(--pink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.s7g-checkout #step-2 .s7g-payment { margin-top: 1rem; }
+
+/* Landing: testimonianze e prima e dopo (gli stessi del carrello di lp) */
+.s7g-proof {
+  --pink: #c01868;
+  padding: clamp(56px, 8vw, 96px) 0;
+  background: #fff7fa;
+  color: #1a1a1a;
+  font-family: Poppins, system-ui, sans-serif;
+}
+.s7g-proof *, .s7g-proof *::before, .s7g-proof *::after { box-sizing: border-box; }
+.s7g-proof h2 {
+  max-width: 900px;
+  margin: 0 auto clamp(24px, 4vw, 40px);
+  padding: 0 16px;
+  font-size: clamp(28px, 5.5vw, 46px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+.s7g-proof h2 span {
+  background: linear-gradient(135deg, #ff0080, #ff1493);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.s7g-proof-gallery { position: relative; max-width: 1200px; margin: 0 auto; }
+.s7g-proof-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 380px);
+  gap: 14px;
+  margin: 0;
+  padding: 4px 16px 12px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: thin;
+}
+.s7g-proof-track:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.s7g-proof-track li { scroll-snap-align: start; }
+.s7g-proof-track img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(192, 24, 104, .12);
+}
+.s7g-proof-nav {
+  display: none;
+  position: absolute;
+  top: calc(50% - 26px);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--pink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+  font: 700 26px/1 Poppins, system-ui, sans-serif;
+  cursor: pointer;
+}
+.s7g-proof-nav[data-dir="-1"] { left: 4px; }
+.s7g-proof-nav[data-dir="1"] { right: 4px; }
+.s7g-proof-nav:disabled { opacity: .35; cursor: default; }
+.s7g-proof-reviews {
+  display: grid;
+  gap: 14px;
+  max-width: 1100px;
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  padding: 0 16px;
+}
+.s7g-proof-review {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid #ebdbe4;
+  border-radius: 16px;
+  background: white;
+}
+.s7g-proof-review figcaption { font-size: 14px; color: #61505b; }
+.s7g-proof-review figcaption strong { color: #1a1a1a; }
+.s7g-proof-review .s7g-stars { margin-top: 2px; color: #9d3b00; letter-spacing: .13em; }
+.s7g-proof-review blockquote { margin: 10px 0 0; font-size: 15px; line-height: 1.6; white-space: pre-line; }
+
+@media (min-width: 768px) {
+  .s7g-proof-track { grid-auto-columns: calc((100% - 32px - 28px) / 3); }
+  .s7g-proof-nav { display: block; }
+  .s7g-proof-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}

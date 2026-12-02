@@ -248,7 +248,7 @@ test('webhook idempotente su retry e consegne simultanee, con Purchase deduplica
   const [upsert, tags, list, note, ...pixels] = fetchCalls;
   assert.equal(upsert.pathname, '/contacts/upsert');
   assert.equal(Object.hasOwn(upsert.data, 'tags'), false);
-  assert.deepEqual(tags.data.tags, ['il_primo_passo', 'sfida-purchased-day0', 's7g-go-acquisto']);
+  assert.deepEqual(tags.data.tags, ['il_primo_passo', 'sfida-purchased-day0', 'acquisto', 's7g-go-acquisto']);
   assert.equal(list.method, 'GET');
   assert.equal(note.method, 'POST');
   assert.equal(pixels.length, 2);
@@ -368,7 +368,7 @@ test('il webhook consegna un ordine Black Friday già creato anche dopo la scade
   assert.equal(intent.metadata.s7g_fulfilled, '1');
   const [upsert, tags, , , ...pixels] = fetchCalls;
   assert.equal(Object.hasOwn(upsert.data, 'tags'), false);
-  assert.deepEqual(tags.data.tags, ['il_primo_passo', 'sfida-purchased-day0', 's7g-go-acquisto']);
+  assert.deepEqual(tags.data.tags, ['il_primo_passo', 'sfida-purchased-day0', 'acquisto', 's7g-go-acquisto']);
   assert.match(notes[0].body, /Il Primo Passo \(Sfida 7 Giorni Black Friday\)/);
   assert.equal(pixels.length, 2);
   for (const { data } of pixels) {

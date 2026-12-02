@@ -43,6 +43,11 @@
       if (result.status === 'succeeded' && Number.isFinite(result.value) && result.value > 0 &&
           result.amount === Math.round(result.value * 100) && result.content_name) {
         document.documentElement.classList.remove('s7g-pending');
+        try {
+          localStorage.removeItem('s7g:dati'); // dati salvati dal carrello in due passi
+        } catch {
+          // Storage non disponibile: niente da cancellare.
+        }
         status.hidden = true;
         order.hidden = false;
         startPixel(result.user);

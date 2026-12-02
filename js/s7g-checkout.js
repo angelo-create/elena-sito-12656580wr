@@ -38,11 +38,20 @@
     paymentError: 'Verifica i dati di pagamento e riprova.',
     declined: 'Il pagamento non è passato: controlla i dati o prova un altro metodo.',
     redirectFailed: 'Il pagamento non è stato completato. Puoi riprovare.',
+    // Passo 1 del carrello: stessi testi del carrello di lp (lp.elenagiordani.com/carrello-sfida-7giorni).
+    next: 'Vai allo Step #2',
+    nextHint: 'Rispettiamo la tua privacy e le tue informazioni.',
+    edit: 'Modifica',
     ...(isBf ? copyBf : {})
   };
 
   const form = document.getElementById('checkout-form');
   const pay = document.getElementById('pay');
+  const next = document.getElementById('next');
+  const steps = [document.getElementById('step-1'), document.getElementById('step-2')];
+  const recap = document.getElementById('step-recap');
+  const recapText = document.getElementById('recap-text');
+  const SAVED = 's7g:dati';
   const status = document.getElementById('payment-status');
   const errorMessage = document.getElementById('payment-error');
   const fields = ['name', 'email', 'phone'].map(name => form.elements.namedItem(name));
@@ -53,6 +62,9 @@
   let busy = false;
   let ready = false;
   let attempt;
+  let step = 1;
+  let mounted = false;
+  let payment;
 
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = copy[node.dataset.copy]; });
   if (!isBf) document.title = 'Il Primo Passo · Carrello';
@@ -60,6 +72,17 @@
     input.placeholder = copy[`${input.name}Placeholder`];
     input.addEventListener('input', () => setFieldError(input, false));
   });
+
+  // Chi torna al carrello (per esempio dal messaggio di recupero) ritrova i suoi dati,
+  // solo su questo dispositivo. Il riepilogo li cancella dopo il pagamento.
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVED) || 'null');
+    if (saved && typeof saved === 'object') {
+      for (const input of fields) if (typeof saved[input.name] === 'string') input.value = saved[input.name];
+    }
+  } catch {
+    // Storage non disponibile: si compila a mano.
+  }
 
   function setFieldError(input, invalid) {
     const error = document.getElementById(`${input.name}-error`);
@@ -118,7 +141,7 @@
         currency: 'eur',
         appearance: { variables: { colorPrimary: '#c01868', fontSizeBase: '16px', borderRadius: '10px' } }
       });
-      const payment = elements.create('payment', {
+      payment = elements.create('payment', {
         fields: { billingDetails: { name: 'never', email: 'never', phone: 'never' } },
         layout: 'accordion'
       });
@@ -128,9 +151,38 @@
         status.hidden = true;
       });
       payment.on('loaderror', unavailable);
-      payment.mount('#payment-element');
+      if (step === 2) mountPayment();
     } catch {
       unavailable();
+    }
+  }
+
+  // Il modulo di pagamento si monta quando il passo 2 è visibile.
+  function mountPayment() {
+    if (mounted || !payment) return;
+    mounted = true;
+    payment.mount('#payment-element');
+  }
+
+  function showStep(number) {
+    step = number;
+    steps.forEach((node, index) => { node.hidden = index + 1 !== number; });
+    for (const item of form.querySelectorAll('[data-step]')) {
+      if (Number(item.dataset.step) === number) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    }
+    next.hidden = number !== 1;
+    pay.hidden = number !== 2;
+    document.getElementById('next-note').hidden = number !== 1;
+    document.getElementById('pay-note').hidden = number !== 2;
+    if (number === 2) {
+      const [name, email] = fields.map(input => input.value.trim());
+      recapText.textContent = `${name} · ${email}`;
+      mountPayment();
+      recap.focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } else {
+      fields[0].focus();
     }
   }
 
@@ -163,6 +215,7 @@
     const fbc = fbclid && !savedFbc.endsWith(`.${fbclid}`) ? `fb.1.${Date.now()}.${fbclid}` : savedFbc;
     attempt = {
       fingerprint,
+      details,
       payload: {
         ...attribution, ...details, fbp, fbc, event_id: `s7g_${crypto.randomUUID()}`,
         ...(isBf ? { offer: 'bf' } : {})
@@ -174,7 +227,8 @@
   function setBusy(value) {
     busy = value;
     pay.disabled = value || !ready;
-    pay.textContent = value ? copy.busy : copy.pay;
+    next.disabled = value;
+    pay.textContent = value && step === 2 ? copy.busy : copy.pay;
     form.setAttribute('aria-busy', String(value));
     fields.forEach(input => { input.readOnly = value; });
   }
@@ -198,24 +252,15 @@
     return true;
   }
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (busy || !ready) return;
-    showError('');
+  // Passo 1: contatto in GHL (tag s7g-go-carrello), InitiateCheckout e PaymentIntent.
+  async function submitDetails() {
     if (!validate()) return;
     const details = Object.fromEntries(fields.map(input => [input.name, input.value.trim()]));
     setBusy(true);
-    let navigating = false;
     try {
-      const { error: submitError } = await elements.submit();
-      if (submitError) {
-        showError(stripeError(submitError));
-        return;
-      }
-
       const current = prepareAttempt(details);
-      const { payload } = current;
       if (!current.secret) {
+        const { payload } = current;
         window.s7gTrackOnce('InitiateCheckout', payload.event_id);
         const response = await fetch('/api/s7g-checkout', {
           method: 'POST',
@@ -241,7 +286,38 @@
         }
         if (!response.ok || !result.client_secret) throw new Error();
         current.secret = result.client_secret;
-      } else {
+      }
+      try {
+        localStorage.setItem(SAVED, JSON.stringify(details));
+      } catch {
+        // Senza storage si va avanti lo stesso.
+      }
+      showStep(2);
+    } catch {
+      showError(copy.checkoutError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Passo 2: pagamento sul PaymentIntent creato al passo 1.
+  async function submitPayment() {
+    if (!ready) return;
+    const current = attempt;
+    if (!current?.secret) {
+      showStep(1);
+      return;
+    }
+    setBusy(true);
+    let navigating = false;
+    try {
+      // Primo await del clic: Apple Pay e Google Pay lo richiedono.
+      const { error: submitError } = await elements.submit();
+      if (submitError) {
+        showError(stripeError(submitError));
+        return;
+      }
+      if (current.confirmed) {
         const previous = await stripe.retrievePaymentIntent(current.secret);
         if (showOrder(previous.paymentIntent)) {
           navigating = true;
@@ -250,16 +326,17 @@
         if (previous.paymentIntent?.status === 'canceled') {
           attempt = null;
           showError(copy.redirectFailed);
+          showStep(1);
           return;
         }
       }
-
+      current.confirmed = true;
       const { paymentIntent, error } = await stripe.confirmPayment({
         elements,
         clientSecret: current.secret,
         confirmParams: {
           return_url: orderUrl().href,
-          payment_method_data: { billing_details: details }
+          payment_method_data: { billing_details: current.details }
         },
         redirect: 'if_required'
       });
@@ -270,6 +347,20 @@
     } finally {
       if (!navigating) setBusy(false);
     }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (busy) return;
+    showError('');
+    if (step === 1) submitDetails();
+    else submitPayment();
+  });
+
+  document.getElementById('edit-details').addEventListener('click', () => {
+    if (busy) return;
+    showError('');
+    showStep(1);
   });
 
   if (new URLSearchParams(location.search).get('pagamento') === 'fallito') showError(copy.redirectFailed, false);

@@ -30,3 +30,25 @@ for (const [wrapper, videoId, control, overlay] of [
     play();
   });
 }
+
+// Frecce della galleria prima e dopo (da computer; sul telefono si scorre col dito).
+{
+  const track = document.getElementById('s7g-proof-track');
+  const buttons = document.querySelectorAll('.s7g-proof-nav');
+  if (track && buttons.length) {
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      for (const button of buttons) {
+        button.disabled = Number(button.dataset.dir) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+      }
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        track.scrollBy({ left: Number(button.dataset.dir) * track.clientWidth * 0.9, behavior: 'smooth' });
+      });
+    }
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+}
