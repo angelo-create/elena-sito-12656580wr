@@ -10,7 +10,7 @@
   // COPY-NATALE: microcopy del carrello scritto da Gemini 4 Neon (.context/challenge-natale-2026-12/copy-landing-neon.md).
   const copyNatale = {
     title: 'Completa l’iscrizione alla Challenge di Natale',
-    subtitle: '37 € IVA inclusa, pagamento unico. Include la Sfida 7 Giorni e la consulenza individuale con Marco.',
+    subtitle: '37 € IVA inclusa, pagamento unico. Include la Sfida 7 Giorni e la sessione individuale con un consulente della X-Fit Academy.',
     emailHint: 'Controllala bene: a questo indirizzo arrivano subito il PDF e l’accesso alla Sfida 7 Giorni.',
     phoneHint: 'Serve solo per assisterti su WhatsApp se hai bisogno di aiuto dopo l’acquisto.',
     pay: 'Acquista la Challenge a 37 €',
