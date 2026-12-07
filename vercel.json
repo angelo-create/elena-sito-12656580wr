@@ -19,6 +19,11 @@
       "permanent": false
     },
     {
+      "source": "/whatsapp-video-pancia",
+      "destination": "https://wa.me/393295859935?text=Ciao%20Elena%21%20Ho%20visto%20il%20tuo%20video%20sulla%20pancia%20e%20vorrei%20sapere%20come%20funziona%20l%27X-Fit%20Academy.",
+      "permanent": false
+    },
+    {
       "source": "/whatsapp-ebook-pancia",
       "destination": "https://wa.me/393295859935?text=Ciao%20Elena%21%20Ho%20scaricato%20l%27ebook%20sulla%20pancia%20e%20vorrei%20capire%20da%20dove%20partire.",
       "permanent": false
