@@ -32,6 +32,7 @@ test('la pagina non si indicizza, manda ViewContent «VSL pancia» e non contien
   assert.doesNotMatch(testo, /€|euro|&euro;/i, 'nessun prezzo sulla pagina');
   assert.doesNotMatch(pagina, /selezione|calendario/i, 'la candidatura arriva dalla chat (regola del 20/11/2026)');
   assert.doesNotMatch(pagina, /[—–]/, 'niente trattini lunghi o medi');
+  assert.doesNotMatch(testo, /\bposti\b|20 donne|\bscade|chiude il/i, 'pagina evergreen: niente posti o scadenze (Angelo 8/12/2026)');
 });
 
 test('video, copertina e sottotitoli esistono; i capitoli sono in ordine', () => {
@@ -40,7 +41,7 @@ test('video, copertina e sottotitoli esistono; i capitoli sono in ordine', () =>
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'video', 'vsl-pancia', f)), f);
   }
   const tempi = [...pagina.matchAll(/data-t="([\d.]+)"/g)].map((m) => parseFloat(m[1]));
-  assert.equal(tempi.length, 9);
+  assert.equal(tempi.length, 11);
   assert.equal(tempi[0], 0);
   for (let i = 1; i < tempi.length; i++) assert.ok(tempi[i] > tempi[i - 1], 'capitoli in ordine');
   // l'ora scritta nell'HTML corrisponde a data-t

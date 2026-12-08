@@ -122,7 +122,7 @@ a{color:var(--berry)}
 <main>
   <header class="testa">
     <div class="wrap">
-      <span class="eyebrow">Video di 18 minuti</span>
+      <span class="eyebrow">Video di 20 minuti</span>
       <h1>Donne dopo i 40 anni: scopri perché la pancia resta lì</h1>
       <p>Sono Elena Giordani, fitness coach. In questo video ti spiego perché dopo i 40 il grasso va sulla pancia, cosa c'entrano sonno e diete, e come lavoro nella mia X-Fit Academy.</p>
     </div>
@@ -131,14 +131,16 @@ a{color:var(--berry)}
   <!--
     LA VSL
     - Video, copertina e sottotitoli in /assets/video/vsl-pancia/ (sottotitoli spenti: la persona li accende dal player).
-    - Il video si monta in ~/video-lab/vsl-instagram (script/monta2.sh), la versione web e' 1280x680.
+    - Il video si monta in ~/video-lab/vsl-instagram (script/monta3.sh dalla bozza 3 dell'8/12), la versione web e' 1280x680.
+    - Pagina sempre online (evergreen, Angelo 8/12/2026): niente numero di posti e niente scadenze.
+    - Quando cambia il video, aggiorna il ?v= di video, copertina e sottotitoli, cosi' il browser non tiene la versione vecchia.
     - I tempi dei capitoli (data-t, in secondi) vanno rifatti ogni volta che cambia il montaggio.
   -->
   <section class="wrap">
     <div class="video-box">
-      <video id="vsl" controls playsinline preload="metadata" poster="/assets/video/vsl-pancia/poster.webp">
-        <source src="/assets/video/vsl-pancia/vsl-pancia.mp4" type="video/mp4">
-        <track kind="subtitles" src="/assets/video/vsl-pancia/vsl-pancia.vtt" srclang="it" label="Italiano">
+      <video id="vsl" controls playsinline preload="metadata" poster="/assets/video/vsl-pancia/poster.webp?v=20261208">
+        <source src="/assets/video/vsl-pancia/vsl-pancia.mp4?v=20261208" type="video/mp4">
+        <track kind="subtitles" src="/assets/video/vsl-pancia/vsl-pancia.vtt?v=20261208" srclang="it" label="Italiano">
         Il tuo browser non riesce ad aprire il video.
       </video>
     </div>
@@ -155,14 +157,16 @@ a{color:var(--berry)}
       <p class="intro">Qui trovi gli argomenti che spiego nel video, dalla pancia alla mia Academy.</p>
       <ol class="cap-lista">
         <li><button type="button" class="cap" data-t="0"><span class="cap-ora">0:00</span>Fai di tutto, ma la pancia resta</button></li>
-        <li><button type="button" class="cap" data-t="78.5"><span class="cap-ora">1:18</span>Perch&eacute; in menopausa il grasso va sulla pancia</button></li>
-        <li><button type="button" class="cap" data-t="137.5"><span class="cap-ora">2:17</span>Mangiare meno fa perdere muscolo, non pancia</button></li>
-        <li><button type="button" class="cap" data-t="273.8"><span class="cap-ora">4:33</span>Cosa succede alla pancia quando dormi male</button></li>
-        <li><button type="button" class="cap" data-t="420.4"><span class="cap-ora">7:00</span>Il tuo corpo risponde a ogni et&agrave;</button></li>
-        <li><button type="button" class="cap" data-t="558.5"><span class="cap-ora">9:18</span>Chi sono: Elena Giordani, fitness coach</button></li>
-        <li><button type="button" class="cap" data-t="661"><span class="cap-ora">11:01</span>Roberta ha iniziato a 54 anni: la sua storia</button></li>
-        <li><button type="button" class="cap" data-t="869.6"><span class="cap-ora">14:29</span>Cosa trovi dentro la mia X-Fit Academy</button></li>
-        <li><button type="button" class="cap" data-t="1073.8"><span class="cap-ora">17:53</span>Perch&eacute; apro solo 20 posti al mese</button></li>
+        <li><button type="button" class="cap" data-t="78.5"><span class="cap-ora">1:18</span>Chi sono: Elena Giordani, fitness coach</button></li>
+        <li><button type="button" class="cap" data-t="215.8"><span class="cap-ora">3:35</span>Perch&eacute; in menopausa il grasso va sulla pancia</button></li>
+        <li><button type="button" class="cap" data-t="274.8"><span class="cap-ora">4:34</span>Mangiare meno fa perdere muscolo, non pancia</button></li>
+        <li><button type="button" class="cap" data-t="373.2"><span class="cap-ora">6:13</span>Cosa succede alla pancia quando dormi male</button></li>
+        <li><button type="button" class="cap" data-t="487.3"><span class="cap-ora">8:07</span>Il tuo corpo risponde a ogni et&agrave;</button></li>
+        <li><button type="button" class="cap" data-t="552.6"><span class="cap-ora">9:12</span>Roberta in menopausa: le foto a 54 e 56 anni</button></li>
+        <li><button type="button" class="cap" data-t="674.1"><span class="cap-ora">11:14</span>Alessandro Lisi: biologo nutrizionista e genetista</button></li>
+        <li><button type="button" class="cap" data-t="846.1"><span class="cap-ora">14:06</span>Roberta oggi, a 56 anni: &laquo;Sono un uragano&raquo;</button></li>
+        <li><button type="button" class="cap" data-t="948.3"><span class="cap-ora">15:48</span>Cosa trovi dentro la mia X-Fit Academy</button></li>
+        <li><button type="button" class="cap" data-t="1152.6"><span class="cap-ora">19:12</span>Cosa fare adesso per entrare nella mia Academy</button></li>
       </ol>
     </div>
   </section>
@@ -175,7 +179,6 @@ a{color:var(--berry)}
           <li>&Egrave; un percorso di un anno, non una dieta di 30 giorni.</li>
           <li>Lavori con me in un gruppo di donne come te, con lezioni in diretta.</li>
           <li>Il piano lo imposti direttamente con me, sul tempo che hai: le mie donne si allenano 3-4 ore a settimana.</li>
-          <li>Ogni mese accetto 20 donne.</li>
         </ul>
         <p class="chiusura-invito">Vuoi sapere se la mia Academy fa per te? Scrivi al mio team su WhatsApp: ti fa qualche domanda e ti spiega come si entra.</p>
         <a class="btn btn-wa" href="/whatsapp-video-pancia" target="_blank" rel="noopener" data-whatsapp><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Scrivi al mio team su WhatsApp</a>
