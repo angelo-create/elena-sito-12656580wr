@@ -67,15 +67,16 @@ a{color:var(--berry)}
 .btn:hover{background:var(--berry-scuro)}
 .btn:active{transform:translateY(1px)}
 @media (min-width:700px){.btn{width:auto;min-width:340px;display:inline-flex}}
-.testa{padding:28px 0 22px}
-.testa h1{font-size:clamp(31px,8vw,46px);margin-bottom:14px}
-.testa p{font-size:19px;color:var(--grafite)}
+.testa{padding:14px 0 12px}
+.testa .eyebrow{font-size:14px;margin-bottom:6px}
+.testa h1{font-size:clamp(27px,7vw,46px)}
 /* ── VIDEO ── */
-.video-box{position:relative;width:100%;margin:0 auto;aspect-ratio:1280/680;background:#1D141B;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(36,27,33,.12)}
+.video-box{position:relative;width:100%;max-width:480px;margin:0 auto;aspect-ratio:4/5;background:#1D141B;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(36,27,33,.12)}
 .video-box video{width:100%;height:100%;object-fit:contain;background:#1D141B}
 .dopo-video{padding:22px 0 8px}
 .dopo-video p{font-weight:700;font-size:19px;margin-bottom:14px}
 .dopo-video .nota-wa{font-weight:400;font-size:16px;margin:12px 0 0}
+.dopo-video .presenta{font-weight:400;font-size:18px;color:var(--grafite);margin-bottom:16px}
 /* ── CAPITOLI ── */
 .capitoli{padding:36px 0 8px}
 .capitoli h2{font-size:clamp(24px,6vw,31px);margin-bottom:8px}
@@ -111,7 +112,8 @@ a{color:var(--berry)}
 .footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .footer-links a{color:var(--grafite)}
 @media (min-width:700px){
-  .testa{padding-top:56px}
+  .testa{padding:40px 0 20px}
+  .testa .eyebrow{font-size:16px;margin-bottom:12px}
   .scheda{padding:34px 32px}
   body{padding-bottom:96px}
 }
@@ -124,27 +126,28 @@ a{color:var(--berry)}
     <div class="wrap">
       <span class="eyebrow">Video di 20 minuti</span>
       <h1>Donne dopo i 40 anni: scopri perché la pancia resta lì</h1>
-      <p>Sono Elena Giordani, fitness coach. In questo video ti spiego perché dopo i 40 il grasso va sulla pancia, cosa c'entrano sonno e diete, e come lavoro nella mia X-Fit Academy.</p>
     </div>
   </header>
 
   <!--
     LA VSL
-    - Video, copertina e sottotitoli in /assets/video/vsl-pancia/ (sottotitoli spenti: la persona li accende dal player).
-    - Il video si monta in ~/video-lab/vsl-instagram (script/monta3.sh dalla bozza 3 dell'8/12), la versione web e' 1280x680.
+    - Video e copertina in /assets/video/vsl-pancia/. I sottotitoli sono dentro il video (bozza 4), quindi niente traccia di sottotitoli nel player.
+    - Il video si monta in ~/video-lab/vsl-instagram (script/monta4.py e finale4.py, bozza 4 dell'8/12): formato 4:5 per il telefono, versione web 864x1080.
     - Pagina sempre online (evergreen, Angelo 8/12/2026): niente numero di posti e niente scadenze.
-    - Quando cambia il video, aggiorna il ?v= di video, copertina e sottotitoli, cosi' il browser non tiene la versione vecchia.
+    - Quando cambia il video, aggiorna il ?v= di video e copertina, cosi' il browser non tiene la versione vecchia.
     - I tempi dei capitoli (data-t, in secondi) vanno rifatti ogni volta che cambia il montaggio.
+    - Sul telefono all'apertura si vedono insieme titolo, video e pulsante WhatsApp (Angelo 8/12/2026): il paragrafo di presentazione
+      sta sotto il video e js/video-pancia.js stringe il video quanto serve perche' finisca sopra la barra fissa.
   -->
   <section class="wrap">
     <div class="video-box">
-      <video id="vsl" controls playsinline preload="metadata" poster="/assets/video/vsl-pancia/poster.webp?v=20261208">
-        <source src="/assets/video/vsl-pancia/vsl-pancia.mp4?v=20261208" type="video/mp4">
-        <track kind="subtitles" src="/assets/video/vsl-pancia/vsl-pancia.vtt?v=20261208" srclang="it" label="Italiano">
+      <video id="vsl" controls playsinline preload="metadata" poster="/assets/video/vsl-pancia/poster.webp?v=20261208-4">
+        <source src="/assets/video/vsl-pancia/vsl-pancia.mp4?v=20261208-4" type="video/mp4">
         Il tuo browser non riesce ad aprire il video.
       </video>
     </div>
     <div class="dopo-video">
+      <p class="presenta">Sono Elena Giordani, fitness coach. In questo video ti spiego perché dopo i 40 il grasso va sulla pancia, cosa c'entrano sonno e diete, e come lavoro nella mia X-Fit Academy.</p>
       <p>Il mio team ti fa qualche domanda e, se la mia Academy è adatta, ti manda la candidatura.</p>
       <a class="btn btn-wa" href="/whatsapp-video-pancia" target="_blank" rel="noopener" data-whatsapp><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Scrivi al mio team su WhatsApp</a>
       <p class="nota-wa">Il messaggio &egrave; gi&agrave; scritto: ti basta premere invio.</p>
@@ -207,7 +210,7 @@ a{color:var(--berry)}
   </div>
 </footer>
 
-<script src="/js/video-pancia.js?v=20261207"></script>
+<script src="/js/video-pancia.js?v=20261208-4"></script>
 <!-- Iubenda embed loader (link Privacy e Cookie nel footer) -->
 <script type="text/javascript">(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);</script>
 </body>

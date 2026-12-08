@@ -80,10 +80,36 @@
     document.querySelectorAll('main [data-whatsapp]').forEach(function (a) { io.observe(a); });
   }
 
+  // All'apertura titolo, video e pulsante WhatsApp della barra fissa devono stare insieme sullo schermo (Angelo 8/12/2026):
+  // il video (4:5) si stringe quanto serve per finire sopra la barra. Sul telefono si rimisura solo quando cambia la
+  // larghezza (rotazione), perche' mentre si scorre le barre del browser cambiano l'altezza e il video ballerebbe.
+  function adattaVideo() {
+    var box = document.querySelector('.video-box');
+    var barra = document.getElementById('barraFissa');
+    if (!box) return;
+    var tocco = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var ultima = '';
+    function misura(forza) {
+      var chiave = tocco ? String(window.innerWidth) : window.innerWidth + 'x' + window.innerHeight;
+      if (chiave === ultima && !forza) return;
+      ultima = chiave;
+      box.style.maxWidth = '';
+      var sopra = box.getBoundingClientRect().top + window.pageYOffset;
+      var spazio = window.innerHeight - sopra - (barra ? barra.offsetHeight : 0) - 8;
+      var massimo = Math.floor(spazio * 4 / 5);
+      if (massimo < box.offsetWidth) box.style.maxWidth = Math.max(220, massimo) + 'px';
+    }
+    misura(true);
+    window.addEventListener('resize', function () { misura(false); });
+    // il titolo cambia altezza quando arriva il suo font
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { misura(true); });
+  }
+
   function avvia() {
     collegaWhatsapp();
     collegaVideo();
     collegaBarra();
+    adattaVideo();
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { WHATSAPP: WHATSAPP, NOME: NOME, QUOTE: QUOTE, minuti: minuti };

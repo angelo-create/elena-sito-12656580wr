@@ -35,8 +35,9 @@ test('la pagina non si indicizza, manda ViewContent «VSL pancia» e non contien
   assert.doesNotMatch(testo, /\bposti\b|20 donne|\bscade|chiude il/i, 'pagina evergreen: niente posti o scadenze (Angelo 8/12/2026)');
 });
 
-test('video, copertina e sottotitoli esistono; i capitoli sono in ordine', () => {
-  for (const f of ['vsl-pancia.mp4', 'vsl-pancia.vtt', 'poster.webp']) {
+test('video e copertina esistono, i sottotitoli sono dentro il video; i capitoli sono in ordine', () => {
+  assert.doesNotMatch(pagina, /<track/, 'bozza 4: sottotitoli bruciati nel video, una traccia li raddoppierebbe');
+  for (const f of ['vsl-pancia.mp4', 'poster.webp']) {
     assert.match(pagina, new RegExp('/assets/video/vsl-pancia/' + f.replace('.', '\\.')));
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'video', 'vsl-pancia', f)), f);
   }
@@ -55,3 +56,12 @@ test('eventi del video: quote in ordine, l\'ultima e\' VSLFinita', () => {
   assert.equal(vsl.QUOTE[vsl.QUOTE.length - 1][1], 'VSLFinita');
   assert.equal(vsl.NOME, 'VSL pancia');
 });
+
+test('sul telefono titolo, video e pulsante stanno insieme: sopra il video solo il titolo', () => {
+  const testata = pagina.match(/<header class="testa">([\s\S]*?)<\/header>/)[1];
+  assert.match(testata, /<h1>/);
+  assert.doesNotMatch(testata, /<p[ >]/, 'il paragrafo di presentazione va sotto il video (Angelo 8/12/2026)');
+  assert.ok(pagina.indexOf('class="video-box"') < pagina.indexOf('class="presenta"'));
+  assert.match(leggi('js/video-pancia.js'), /function adattaVideo\(\)/);
+});
+
