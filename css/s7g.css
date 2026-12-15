@@ -278,3 +278,36 @@
   .s7g-proof-nav { display: block; }
   .s7g-proof-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
+
+/* Carrello Sfida, 15/12/2026: regali, chi c'è dietro, cosa succede dopo, prove */
+.s7g-gifts { margin-top: .9rem; padding: .8rem .9rem; border: 1.5px dashed var(--pink); border-radius: .8rem; background: #fff7fa; }
+.s7g-gifts__label { margin: 0 0 .35rem; color: var(--pink); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.s7g-gifts ul { margin: 0; padding-inline-start: 1.1rem; font-size: .875rem; }
+.s7g-gifts li + li { margin-top: .3rem; }
+.s7g-coach { display: flex; align-items: center; gap: .75rem; margin: .9rem 0 1.1rem; }
+.s7g-coach img { flex: none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.s7g-coach p { margin: 0; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.s7g-coach strong { display: block; color: var(--ink); font-size: .92rem; }
+.s7g-next { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+.s7g-next__title { margin: 0 0 .6rem; font-weight: 700; font-size: .95rem; }
+.s7g-next ol { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: .55rem; }
+.s7g-next li { counter-increment: passo; display: grid; grid-template-columns: 1.6rem 1fr; gap: .55rem; align-items: start; font-size: .875rem; line-height: 1.45; }
+.s7g-next li::before { content: counter(passo); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fcebf3; color: var(--pink); font-weight: 700; font-size: .8rem; }
+.s7g-details--prove { grid-template-columns: 1fr !important; }
+.s7g-proof, .s7g-press { min-width: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 1.125rem; background: white; }
+.s7g-proof h2 { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.2; text-align: center; }
+.s7g-chats { display: grid; gap: .9rem; align-items: start; }
+.s7g-chats figure { margin: 0; border-radius: .9rem; overflow: hidden; background: #efeae2; box-shadow: 0 10px 26px -18px rgba(38, 23, 34, .5); }
+.s7g-chats img, .s7g-results img { display: block; width: 100%; height: auto; }
+.s7g-proof__note { margin: .9rem auto 0; max-width: 34rem; color: var(--muted); font-size: .82rem; text-align: center; }
+.s7g-proof__note--top { margin: -.4rem auto 1rem; }
+.s7g-results { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.s7g-results img { border-radius: .7rem; }
+.s7g-press { text-align: center; }
+.s7g-press__title { margin: 0 0 .7rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.s7g-press ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+.s7g-press li { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; font-weight: 700; color: #4a3a44; white-space: nowrap; }
+@media (min-width: 640px) {
+  .s7g-chats { grid-template-columns: repeat(3, 1fr); }
+  .s7g-results { grid-template-columns: repeat(4, 1fr); }
+}

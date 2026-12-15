@@ -8,7 +8,7 @@
   <title>Il Primo Passo</title>
   <link rel="icon" href="/assets/images/favicon-32x32.png?v=elena-symbol-v1">
   <link rel="stylesheet" href="/css/sfida-fonts.css">
-  <link rel="stylesheet" href="/css/s7g.css?v=20261202">
+  <link rel="stylesheet" href="/css/s7g.css?v=20261215">
   <script src="/js/utm-capture.js" defer></script>
   <script src="/js/s7g.js?v=20261128" defer></script>
   <script src="/js/s7g-checkout.js?v=20261202" defer></script>
@@ -45,6 +45,14 @@
             <li>Guida attrezzi e gadget</li>
           </ul>
         </details>
+        <!-- Regali, passi dopo il pagamento, riga delle foto e titolo dei giornali: testi di Gemini 4 Neon, 15/12/2026 -->
+        <div class="s7g-gifts">
+          <p class="s7g-gifts__label">Inclusi in regalo</p>
+          <ul>
+            <li>Assistenza WhatsApp con Irene, la mia assistant coach: 7 giorni, dalle 7 alle 22.</li>
+            <li>Sessione di fine Sfida: telefonata di 30 minuti con Marco per il passo successivo.</li>
+          </ul>
+        </div>
         <div class="s7g-summary-total">
           <div><strong>Totale</strong><small>IVA inclusa</small></div>
           <strong>37,00 €</strong>
@@ -54,6 +62,10 @@
       <section class="s7g-form-card" aria-labelledby="checkout-title">
         <h1 id="checkout-title" data-copy="title">Il Primo Passo</h1>
         <p class="s7g-subtitle" data-copy="subtitle"></p>
+        <div class="s7g-coach">
+          <img src="/assets/sfida-funnel/elena-chi-sono-800.webp" width="800" height="992" alt="Elena Giordani" decoding="async">
+          <p><strong>Elena Giordani</strong>Sono preparatrice atletico-sportiva e da 20 anni aiuto le donne a rimettersi in moto.</p>
+        </div>
 
         <form id="checkout-form" novalidate>
           <!-- Carrello in due passi: al passo 1 il contatto entra in GHL con il tag s7g-go-carrello, così chi non paga si può recuperare. Testi dei passi uguali al carrello di lp. -->
@@ -101,10 +113,54 @@
           <p class="s7g-note" id="pay-note" hidden data-copy="payHint"></p>
           <p class="s7g-note"><span data-copy="privacy"></span> <a href="https://www.iubenda.com/privacy-policy/49397266" data-copy="privacyLink"></a></p>
         </form>
+
+        <div class="s7g-next">
+          <p class="s7g-next__title">Cosa succede appena paghi</p>
+          <ol>
+            <li>Ti mando subito via email le credenziali per entrare nell'app e dal browser.</li>
+            <li>Oggi trovi i primi contenuti del giorno 0. Domani si sblocca il giorno 1.</li>
+            <li>Al giorno 7 prenoti la telefonata di 30 minuti con Marco, in regalo.</li>
+          </ol>
+        </div>
       </section>
     </div>
 
-    <section class="s7g-details">
+    <section class="s7g-details s7g-details--prove">
+      <!-- Messaggi veri da Flinky v2 (risposte al WhatsApp dell'ultimo giorno), testo identico, permesso confermato da Angelo il 15/12/2026 -->
+      <div class="s7g-proof">
+        <h2>Cosa raccontano le donne dopo 7 giorni</h2>
+        <div class="s7g-chats">
+          <figure><img src="/assets/sfida-funnel/testimonianze/whatsapp-katia.webp" width="780" height="844" loading="lazy" decoding="async" alt="Messaggio WhatsApp di Katia alla fine della Sfida: «Per me è andata molto bene ...mi sto sentendo meglio ..meno gonfia... più energica ..gli allenamenti sono per me fattibili anche se stancanti ma soprattutto ho ripreso a dormire tutta notte...», «E sto continuando con gli allenamenti della settimana che da una volta all'altra nn me li ricordo...», «Ho fatto tutta la settimana.»"></figure>
+          <figure><img src="/assets/sfida-funnel/testimonianze/whatsapp-barbara.webp" width="780" height="530" loading="lazy" decoding="async" alt="Messaggio WhatsApp di Barbara l'ultimo giorno della Sfida: «Ciao , mi sento più sgonfia decisamente e più carica . Sono contenta»"></figure>
+          <figure><img src="/assets/sfida-funnel/testimonianze/whatsapp-sabrina.webp" width="780" height="742" loading="lazy" decoding="async" alt="Messaggio WhatsApp di Sabrina alla fine della Sfida: «Ciao. Molto bene. Più energia e consapevolezza del bisogno di dedicarmi del tempo per stare bene. Continui anche questa settimana proprio per stare sempre meglio e sentirmi più forte e tonica»"></figure>
+        </div>
+        <p class="s7g-proof__note">Sono messaggi arrivati su WhatsApp al mio team l'ultimo giorno della Sfida. Li ho lasciati come li hanno scritti.</p>
+      </div>
+
+      <div class="s7g-proof">
+        <h2>E dove porta il primo passo</h2>
+        <p class="s7g-proof__note s7g-proof__note--top">Sono donne della mia X-Fit Academy dopo alcuni mesi di lavoro. Non sono risultati di 7 giorni.</p>
+        <ul class="s7g-results">
+          <li><img src="/assets/sfida-funnel/risultati/prima-dopo-02.webp" width="720" height="720" loading="lazy" decoding="async" alt="Prima e dopo. 47 anni: riempimento gluteo, trasformata in 4 mesi"></li>
+          <li><img src="/assets/sfida-funnel/risultati/prima-dopo-04.webp" width="720" height="720" loading="lazy" decoding="async" alt="Prima e dopo. 57 anni: risultato in 5 mesi"></li>
+          <li><img src="/assets/sfida-funnel/risultati/prima-dopo-09.webp" width="720" height="720" loading="lazy" decoding="async" alt="Prima e dopo. 46 anni: risultato in 3 mesi"></li>
+          <li><img src="/assets/sfida-funnel/risultati/prima-dopo-12.webp" width="720" height="720" loading="lazy" decoding="async" alt="Prima e dopo. 51 anni: risultato in 2 mesi"></li>
+        </ul>
+      </div>
+
+      <!-- Solo testate con un articolo o un'intervista nella pagina /press (verificato il 15/12/2026) -->
+      <div class="s7g-press">
+        <p class="s7g-press__title">Hanno parlato del mio lavoro</p>
+        <ul>
+          <li>Il Sole 24 Ore</li>
+          <li>D di Repubblica</li>
+          <li>Gazzetta dello Sport</li>
+          <li>TGCom24</li>
+          <li>Marie Claire</li>
+          <li>DiLei</li>
+        </ul>
+      </div>
+
       <div class="s7g-faq">
         <h2>🤔 Domande Frequenti</h2>
         <details>
@@ -116,11 +172,6 @@
           <p>No, è pensato per tutti i livelli.</p>
         </details>
       </div>
-      <figure class="s7g-review">
-        <div class="s7g-stars" aria-label="5 stelle">★★★★★</div>
-        <blockquote>"Ho iniziato con zero aspettative. Dopo 7 giorni mi sentivo diversa: più energia, meno gonfiore, e soprattutto la voglia di continuare. È stato il mio vero primo passo."</blockquote>
-        <figcaption><strong>Giulia M.</strong> - Torino</figcaption>
-      </figure>
     </section>
   </main>
 
