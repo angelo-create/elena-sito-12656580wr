@@ -305,8 +305,9 @@
 .s7g-results img { border-radius: .7rem; }
 .s7g-press { text-align: center; }
 .s7g-press__title { margin: 0 0 .7rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.s7g-press ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1.2rem; margin: 0; padding: 0; list-style: none; }
-.s7g-press li { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; font-weight: 700; color: #4a3a44; white-space: nowrap; }
+.s7g-press ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.6rem; margin: 0; padding: 0; list-style: none; }
+.s7g-press li { display: flex; align-items: center; height: 1.9rem; }
+.s7g-press img { display: block; width: auto; height: 100%; max-width: 8.5rem; object-fit: contain; filter: grayscale(1); opacity: .7; }
 @media (min-width: 640px) {
   .s7g-chats { grid-template-columns: repeat(3, 1fr); }
   .s7g-results { grid-template-columns: repeat(4, 1fr); }
