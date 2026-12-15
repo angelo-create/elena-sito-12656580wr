@@ -36,8 +36,17 @@ test('niente trattini come pausa, niente «gratis», niente cifra dell\'Academy'
   assert.doesNotMatch(visible, /—|–/);
   assert.doesNotMatch(visible, / - /);
   assert.doesNotMatch(visible, /gratis/i);
+  // Solo il prezzo della Sfida, il costo al giorno, i valori della pila e il loro totale.
+  const allowed = new Set(['37', '5,30', '27', '47', '19', '9', '67', '290']);
   const prices = [...visible.matchAll(/(\d[\d.,]*)\s*€/g)].map(match => match[1]);
-  assert.deepEqual([...new Set(prices)], ['37', '5,30']);
+  for (const price of prices) assert.ok(allowed.has(price), `cifra non prevista: ${price} €`);
+});
+
+test('i valori della pila sommano al valore totale', () => {
+  const values = [...html.matchAll(/class="pp-value">Valore (\d+) €/g)].map(match => Number(match[1]));
+  assert.equal(values.length, 8, '6 voci e 2 regali');
+  const total = Number(html.match(/Valore totale: <strong>(\d+) €<\/strong>/)[1]);
+  assert.equal(values.reduce((a, b) => a + b, 0), total);
 });
 
 test('le versioni per data usano solo i tre periodi', () => {
@@ -70,7 +79,7 @@ test('il periodo cambia alla mezzanotte italiana del 18/12 e del 1/1', () => {
   assert.equal(html.dataset.periodo, 'gennaio');
 });
 
-test('prima di pubblicare non restano segnaposti da confermare', { todo: 'bozza: valori, testimonianze e regali da confermare con Angelo, Elena e Marco' }, () => {
+test('prima di pubblicare non restano segnaposti da confermare', { todo: 'bozza: mancano le 3 testimonianze vere del giorno 7' }, () => {
   const left = (html.match(/class="pp-tbd/g) || []).length;
   assert.equal(left, 0, `segnaposti da confermare rimasti: ${left}`);
 });

@@ -224,6 +224,8 @@ html[data-periodo="gennaio"] [data-solo]:not([data-solo~="gennaio"]) { display: 
 .pp-stack li > svg { width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: .7rem; background: var(--rose); color: var(--pink); }
 .pp-stack p { margin: 0 0 .5rem !important; line-height: 1.6; }
 .pp-stack strong { color: var(--ink); }
+.pp-value { display: inline-block; color: var(--pink); font-size: .85rem; font-weight: 800; letter-spacing: .02em; }
+.pp-gift .pp-value { margin-top: .2rem; }
 .pp-gifts-title { margin: 2.2rem 0 1rem !important; font-size: 1.25rem; font-weight: 800; text-align: center; }
 .pp-gifts { display: grid; gap: 1rem; align-items: start; }
 .pp-gift { position: relative; padding: 1.6rem 1.3rem 1.3rem; border: 2px solid var(--pink); border-radius: var(--radius); background: linear-gradient(180deg, #fff 0%, var(--blush) 100%); }
@@ -232,6 +234,7 @@ html[data-periodo="gennaio"] [data-solo]:not([data-solo~="gennaio"]) { display: 
 .pp-gift p { color: var(--muted); font-size: .98rem; }
 .pp-offer { margin-top: 2.2rem; padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: 1.5rem; background: var(--plum); color: #f8e9f0; text-align: center; }
 .pp-offer__total { margin: 0 0 .8rem !important; font-weight: 600; }
+.pp-offer__total strong { color: #fff; }
 .pp-offer__price { margin: 0 0 1.4rem !important; font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 700; line-height: 1.35; }
 .pp-offer__price strong { color: #ff8cc0; font-size: 1.25em; }
 .pp-offer .pp-btn { width: min(100%, 28rem); background: #ff4f9a; color: #2a1424 !important; }
@@ -239,6 +242,11 @@ html[data-periodo="gennaio"] [data-solo]:not([data-solo~="gennaio"]) { display: 
 /* Prove */
 .pp-quotes { display: grid; gap: 1rem; }
 .pp-quotes .pp-tbd--block { margin: 0; min-height: 8rem; display: grid; place-items: center; text-align: center; }
+/* Storia vera dell'Academy sotto le foto prima e dopo */
+.pp-case { max-width: 40rem; margin: 2.4rem auto 0; padding: 1.5rem 1.4rem; border-left: 4px solid var(--pink); border-radius: 1rem; background: var(--blush); }
+.pp-case h3 { margin: 0 0 .7rem !important; font-size: clamp(1.2rem, 3vw, 1.45rem); line-height: 1.3; }
+.pp-case p { margin: 0 0 .6rem !important; line-height: 1.65; }
+.pp-case p:last-child { margin-bottom: 0 !important; }
 .pp-proof-title { margin: 3.2rem 0 1.4rem !important; font-size: clamp(1.5rem, 3.6vw, 2.1rem); text-align: center; }
 .s7g-proof-gallery { position: relative; }
 .s7g-proof-track {
