@@ -79,7 +79,16 @@ test('il periodo cambia alla mezzanotte italiana del 18/12 e del 1/1', () => {
   assert.equal(html.dataset.periodo, 'gennaio');
 });
 
-test('prima di pubblicare non restano segnaposti da confermare', { todo: 'bozza: mancano le 3 testimonianze vere del giorno 7' }, () => {
+test('prima di pubblicare non restano segnaposti da confermare', () => {
   const left = (html.match(/class="pp-tbd/g) || []).length;
   assert.equal(left, 0, `segnaposti da confermare rimasti: ${left}`);
+});
+
+test('le 3 testimonianze sono immagini presenti, con il testo nell\'alt', () => {
+  const imgs = [...html.matchAll(/<figure class="pp-chat"><img src="([^"]+)"[^>]*alt="([^"]+)"/g)];
+  assert.equal(imgs.length, 3);
+  for (const [, src, alt] of imgs) {
+    assert.ok(fs.existsSync(path.join(root, src)), src);
+    assert.match(alt, /^Messaggio WhatsApp di /);
+  }
 });

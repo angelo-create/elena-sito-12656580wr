@@ -242,6 +242,10 @@ html[data-periodo="gennaio"] [data-solo]:not([data-solo~="gennaio"]) { display: 
 /* Prove */
 .pp-quotes { display: grid; gap: 1rem; }
 .pp-quotes .pp-tbd--block { margin: 0; min-height: 8rem; display: grid; place-items: center; text-align: center; }
+.pp-quotes { align-items: start; }
+.pp-chat { margin: 0; border-radius: 1rem; overflow: hidden; background: #efeae2; box-shadow: 0 12px 30px -18px rgba(42, 20, 36, .45); }
+.pp-chat img { display: block; width: 100%; height: auto; }
+.pp-chat-note { max-width: 36rem; margin: 1rem auto 0 !important; color: var(--muted); font-size: .9rem; text-align: center; }
 /* Storia vera dell'Academy sotto le foto prima e dopo */
 .pp-case { max-width: 40rem; margin: 2.4rem auto 0; padding: 1.5rem 1.4rem; border-left: 4px solid var(--pink); border-radius: 1rem; background: var(--blush); }
 .pp-case h3 { margin: 0 0 .7rem !important; font-size: clamp(1.2rem, 3vw, 1.45rem); line-height: 1.3; }
