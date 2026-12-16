@@ -7132,12 +7132,13 @@ body {
   align-items: center;
   justify-content: center;
   height: 3rem;
-  filter: grayscale(100%) opacity(0.4) brightness(2);
-  transition: all 0.3s ease;
+  /* loghi delle testate in bianco sul nero, stessa tinta per tutti */
+  filter: brightness(0) invert(1) opacity(0.6);
+  transition: filter 0.3s ease;
 }
 
 .media-logo-item:hover {
-  filter: grayscale(0%) opacity(1) brightness(1);
+  filter: brightness(0) invert(1) opacity(0.9);
 }
 
 .media-logo-item img {
