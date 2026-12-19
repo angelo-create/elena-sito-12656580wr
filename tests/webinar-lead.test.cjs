@@ -57,3 +57,19 @@ test('eventi senza invito configurato ignorano invitata_da', async () => {
   assert.deepEqual(tagsOf(calls, NUOVA), ['webinar-iscritta', 'webinar-25-26-27-agosto-2026']);
   assert.deepEqual(tagsOf(calls, AMICA), []);
 });
+
+test('webinar di gennaio 2027: tag dell\'evento, tag della fonte dal link corto e codice per la pagina di grazie', async () => {
+  const calls = mockGhl();
+  const r = await call({ source: 'webinar-12-13-14-gennaio-2027', utm_content: 'storie' });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.contactId, NUOVA);
+  assert.equal(calls.find(c => c.path === '/contacts/upsert').body.tags, undefined);
+  assert.deepEqual(tagsOf(calls, NUOVA), ['webinar-iscritta', 'webinar-12-13-14-gennaio-2027', 'fonte-gennaio-storie']);
+});
+
+test('webinar di gennaio 2027: invito di un\'amica con i tag di gennaio', async () => {
+  const calls = mockGhl();
+  await call({ source: 'webinar-12-13-14-gennaio-2027', invitata_da: AMICA });
+  assert.deepEqual(tagsOf(calls, NUOVA), ['webinar-iscritta', 'webinar-12-13-14-gennaio-2027', 'invitata-da-amica-gennaio']);
+  assert.deepEqual(tagsOf(calls, AMICA), ['ha-invitato-amica-gennaio']);
+});

@@ -131,6 +131,17 @@
       "permanent": true
     },
     {
+      "source": "/webinar-gennaio",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?!go\\.elenagiordani\\.com).*"
+        }
+      ],
+      "destination": "https://go.elenagiordani.com/webinar-gennaio",
+      "permanent": true
+    },
+    {
       "source": "/webinar-ricominci",
       "destination": "/webinar-agosto",
       "permanent": true
@@ -230,6 +241,36 @@
       "permanent": false
     },
     {
+      "source": "/selezione-gennaio",
+      "destination": "https://lp.elenagiordani.com/selezione?utm_source=webinar-live&utm_medium=chat&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=selezione",
+      "permanent": false
+    },
+    {
+      "source": "/ig-storie-gennaio",
+      "destination": "https://go.elenagiordani.com/webinar-gennaio?utm_source=instagram&utm_medium=stories&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=storie",
+      "permanent": false
+    },
+    {
+      "source": "/ig-bio-gennaio",
+      "destination": "https://go.elenagiordani.com/webinar-gennaio?utm_source=instagram&utm_medium=bio&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=bio",
+      "permanent": false
+    },
+    {
+      "source": "/wa-canale-gennaio",
+      "destination": "https://go.elenagiordani.com/webinar-gennaio?utm_source=whatsapp&utm_medium=canale&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=canale-whatsapp",
+      "permanent": false
+    },
+    {
+      "source": "/chat-gennaio",
+      "destination": "https://go.elenagiordani.com/webinar-gennaio?utm_source=flinky&utm_medium=chat&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=chat-flinky",
+      "permanent": false
+    },
+    {
+      "source": "/email-invito-gennaio",
+      "destination": "https://go.elenagiordani.com/webinar-gennaio?utm_source=email&utm_medium=email&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=invito-webinar",
+      "permanent": false
+    },
+    {
       "source": "/selezione-novembre",
       "destination": "https://lp.elenagiordani.com/selezione?utm_source=webinar-live&utm_medium=chat&utm_campaign=webinar-10-novembre-2026&utm_content=selezione",
       "permanent": false
@@ -292,7 +333,7 @@
     },
     {
       "source": "/selezione-email",
-      "destination": "https://lp.elenagiordani.com/selezione?utm_source=email&utm_medium=email&utm_campaign=webinar-10-novembre-2026&utm_content=selezione",
+      "destination": "https://lp.elenagiordani.com/selezione?utm_source=email&utm_medium=email&utm_campaign=webinar-12-13-14-gennaio-2027&utm_content=selezione",
       "permanent": false
     },
     {

@@ -200,6 +200,9 @@ module.exports = async function handler(req, res) {
     // `invito` (opzionale): tag dell'invito di un'amica dalla pagina grazie.
     // Vedi il blocco "Invito di un'amica" piu' sotto.
     const WEBINAR_EVENTS = {
+      'webinar-12-13-14-gennaio-2027':       { tag: 'webinar-12-13-14-gennaio-2027', contentName: 'Webinar 12-13-14 Gennaio 2027', slug: 'webinar-gennaio',
+                                               fontePrefix: 'fonte-gennaio', fonti: ['storie', 'bio', 'invito-webinar', 'canale-whatsapp', 'chat-flinky'],
+                                               invito: { tagInvitante: 'ha-invitato-amica-gennaio', tagInvitata: 'invitata-da-amica-gennaio' } },
       'webinar-10-novembre-2026':            { tag: 'webinar-10-novembre-2026',     contentName: 'Webinar Pancia Sonno Menopausa 10 Novembre 2026', slug: 'webinar-novembre',
                                                fontePrefix: 'fonte-novembre', fonti: ['storie', 'bio', 'invito-webinar', 'canale-lipedema', 'canale-agosto', 'chat-flinky'],
                                                invito: { tagInvitante: 'ha-invitato-amica-novembre', tagInvitata: 'invitata-da-amica-novembre' } },
